@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mural - Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Login do Mural</h1>
+
+<ul>
+    <li><a th:href="@{/cadastro}">Cadastrar novo usuário</a></li>
+</ul>
+
+<div th:if="${success}" th:text="${success}" class="success-message"></div>
+<div th:if="${param.error}" class="error-message">Usuário ou senha inválidos</div>
+<div th:if="${param.logout}" class="success-message">Logout realizado com sucesso</div>
+
+<form th:action="@{/login}" method="post">
+    <label for="username">Usuário:</label><br>
+    <input type="text" id="username" name="username"><br><br>
+
+    <label for="password">Senha:</label><br>
+    <input type="password" id="password" name="password"><br><br>
+
+    <button type="submit">Entrar</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Cabecalho</title>
+</head>
+<body>
+<div th:fragment="siteHeader">
+    <div class="mural-header" sec:authorize="isAuthenticated()">
+        <b>Usuário:</b>
+        <span th:text="${#authentication.name}">Teste</span>
+    </div>
+</div>
+</body>
+</html>

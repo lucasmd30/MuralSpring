@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mural</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{cabecalho :: siteHeader}"></div>
+
+<h1>Mural</h1>
+<ul>
+    <li><a th:href="@{/mensagens}">Ver mensagens</a></li>
+    <li><a th:href="@{/postar}">Postar uma nova mensagem</a></li>
+    <li><a th:href="@{/cadastro}">Cadastrar novo usuário</a></li>
+    <li><a th:href="@{/logout}">Logout</a></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mural</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Mural - Novo usuário</h1>
+
+<ul>
+    <li><a th:href="@{/login}">Entrar</a></li>
+    <li><a th:href="@{/}">Home</a></li>
+</ul>
+
+<div th:if="${success}" th:text="${success}" class="success-message"></div>
+
+<form th:action="@{/cadastro}" th:object="${registerUserForm}" method="post">
+    <label for="username">Nome de usuário:</label><br>
+    <input type="text" th:field="*{username}"><br>
+    <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error-message"></div>
+    <br>
+
+    <label for="password">Senha:</label><br>
+    <input type="password" th:field="*{password}"><br>
+    <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-message"></div>
+    <br>
+
+    <label for="confirmPassword">Confirmação da senha:</label><br>
+    <input type="password" th:field="*{confirmPassword}"><br>
+    <div th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" class="error-message"></div>
+    <br>
+
+    <button type="submit">Cadastrar</button>
+</form>
+</body>
+</html>

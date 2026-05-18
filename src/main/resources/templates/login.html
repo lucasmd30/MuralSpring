@@ -2,28 +2,35 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Mural - Login</title>
+    <title th:text="#{login.title}">MuralSpring - Login</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Login do Mural</h1>
+<div class="actions">
+    <span th:text="#{header.language}">Idioma:</span>
+    <a th:href="@{/login(lang='pt_BR')}" th:text="#{language.pt_BR}">Português</a>
+    |
+    <a th:href="@{/login(lang='en')}" th:text="#{language.en}">English</a>
+</div>
+
+<h1 th:text="#{login.heading}">Login do MuralSpring</h1>
 
 <ul>
-    <li><a th:href="@{/cadastro}">Cadastrar novo usuário</a></li>
+    <li><a th:href="@{/cadastro}" th:text="#{nav.registerUser}">Cadastrar novo usuário</a></li>
 </ul>
 
 <div th:if="${success}" th:text="${success}" class="success-message"></div>
-<div th:if="${param.error}" class="error-message">Usuário ou senha inválidos</div>
-<div th:if="${param.logout}" class="success-message">Logout realizado com sucesso</div>
+<div th:if="${param.error}" class="error-message" th:text="#{login.invalid}">Usuário ou senha inválidos</div>
+<div th:if="${param.logout}" class="success-message" th:text="#{login.logoutSuccess}">Logout realizado com sucesso</div>
 
 <form th:action="@{/login}" method="post">
-    <label for="username">Usuário:</label><br>
+    <label for="username" th:text="#{login.username}">Usuário:</label><br>
     <input type="text" id="username" name="username"><br><br>
 
-    <label for="password">Senha:</label><br>
+    <label for="password" th:text="#{login.password}">Senha:</label><br>
     <input type="password" id="password" name="password"><br><br>
 
-    <button type="submit">Entrar</button>
+    <button type="submit" th:text="#{login.submit}">Entrar</button>
 </form>
 </body>
 </html>
